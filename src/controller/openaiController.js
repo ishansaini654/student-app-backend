@@ -1,6 +1,9 @@
 const axios = require('axios');
 const Roadmap = require('../schema/roadmapSchema'); 
 const { getUserRoadmaps, findRoadmapById, deleteRoadmapById } = require('../service/roadmap');
+// import { GoogleGenAI } from "@google/genai";
+const {GoogleGenAI}=require("@google/genai")
+
 
 // last generated roadmap ko memory me store karne ke liye
 let roadmap = "";
@@ -12,27 +15,21 @@ const generateRoadmap = async (req, res) => {
     const formattedToday = today.toISOString().split("T")[0];
 
     try {
-        const response = await axios.post(
-            'https://api.groq.com/openai/v1/chat/completions',
-            {
-                model: 'llama-3.3-70b-versatile',
-                messages: [
-                    {
-                        role: 'user',
-                        content: `Create a detailed learning roadmap for ${topic}. from ${formattedToday} to ${deadline} in modules and in the last give a list of module names`,
-                    },
-                ],
-                temperature: 0.7,
-            },
-            {
-                headers: {
-                    'Authorization': `Bearer ${process.env.API_KEY}`,
-                    'Content-Type': 'application/json',
-                },
-            }
-        );
+        
+const ai = new GoogleGenAI({});
 
-        roadmap = response.data.choices[0].message.content; 
+async function main() {
+  const response = await ai.models.generateContent({
+    model: "gemini-3-flash-preview",
+    contents: `Create a detailed learning roadmap for ${topic}. from ${formattedToday} to ${deadline} in modules and in the last give a list of module names`,
+  });
+  return response;
+}
+
+const newRoadmap = await main();
+console.log("roadmap :",newRoadmap.text)
+        // roadmap = response.data.choices[0].message.content; 
+        roadmap = newRoadmap.text
         res.status(200).json({ roadmap });
 
     } catch (error) {
@@ -130,3 +127,4 @@ module.exports = {
     findRoadmap,
     deleteRoadmap
 };
+

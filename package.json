@@ -4,11 +4,13 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "npx nodemon src/index.js"
+    "start": "nodemon src/index.js",
+    "dev": "nodemon src/index.js"
   },
   "author": "ashish",
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^1.48.0",
     "@google/generative-ai": "^0.24.1",
     "axios": "^1.9.0",
     "bcrypt": "^6.0.0",
@@ -20,7 +22,7 @@
     "mongoose": "^8.14.3",
     "node-cron": "^4.2.1",
     "nodemailer": "^7.0.5",
-    "nodemon": "^3.1.10",
+    "nodemon": "^3.1.14",
     "openai": "^4.100.0",
     "postcss": "^8.5.6",
     "socket.io": "^4.8.1"

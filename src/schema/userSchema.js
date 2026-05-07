@@ -59,7 +59,6 @@ userSchema.pre('save', async function () {
 
     //mongodb m save hon t pehla encryot hoja ga password kyunki pre wala middleware use kra h
 
- 
     const hashedPassword = await bcrypt.hash(this.password, 10);
     this.password = hashedPassword;
 });

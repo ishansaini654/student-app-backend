@@ -1,3 +1,4 @@
+// require('dotenv').config();
 const express= require('express')
 const serverConfig = require('./config/serverConfig')
 const connectDB = require('./config/dbConfig')
@@ -9,14 +10,13 @@ const openaiRouter=require('./routes/openaiRoute')
 const contentRouter=require('./routes/contentSuggestionRouter')
 const notificationRouter = require("./routes/notificationRoute");
 
-
-
 const app = express()
 
 const cors = require('cors');
 
-
 const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
   "https://pathvibe.vercel.app",
   "https://student-app-frontend-crl0.onrender.com"
 ];
@@ -56,8 +56,6 @@ app.get("/api/quote", async (req, res) => {
   const data = await response.json();
   res.json(data);
 });
-
-console.log(serverConfig.PORT)
 
 app.listen(5500, async()=>{
     await connectDB();

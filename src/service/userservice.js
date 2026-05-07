@@ -21,8 +21,6 @@ const newUser = await createUser({
     contactNumber: userDetails.mobileNumber,
     skills:userDetails.skills,
     profession:userDetails.profession
-
-
 });
 
 
@@ -37,7 +35,6 @@ async function getUserProfileService(userId){
   const user = await getUserById(userId);
   return user;
 };
-
 
 
 module.exports={

@@ -33,6 +33,5 @@ async function findAllGoals(userId){
 }
 
 module.exports = {
-    
     addGoal,deleteGoal,findAllGoals
 };
